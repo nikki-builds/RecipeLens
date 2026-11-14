@@ -1,10 +1,21 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 function RecipeForm({ onSubmit, loading }) {
   // local stte for form inputs
   const [recipeText, setRecipeText] = useState('');
   const [name, setName] = useState('');
   const [servings, setServings] = useState(1);
+  // true when an analysis is taking long enough that the server is probably waking up
+  const [slow, setSlow] = useState(false);
+
+  useEffect(() => {
+    if (!loading) {
+      setSlow(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlow(true), 5000);
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -90,6 +101,11 @@ function RecipeForm({ onSubmit, loading }) {
           {loading ? 'Analyzing...' : 'Analyze Recipe'}
 
         </button>
+
+        {/* shown only when the request is slow: the free server takes a moment to wake up */}
+        <p role="status" className="mt-3 min-h-[1.25rem] text-center text-sm text-dark/70">
+          {slow && 'Waking up the server. The first analysis can take up to a minute.'}
+        </p>
 
       </form>
     </div>

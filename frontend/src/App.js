@@ -1,7 +1,7 @@
 import React from 'react';
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Toaster, toast} from 'react-hot-toast';
-import { analyzeRecipe, getAllRecipes, saveRecipe, deleteRecipe } from './services/api';
+import { analyzeRecipe, getAllRecipes, saveRecipe, deleteRecipe, checkHealth } from './services/api';
 import RecipeForm from './components/RecipeForm';
 import NutritionSummary from './components/NutritionSummary';
 import IngredientList from './components/IngredientList';
@@ -20,6 +20,12 @@ function App() {
   const [ isSaved, setIsSaved ] = useState(false);
   // ADDED: reset home button
   const [ resetKey, setResetKey ] = useState(0);
+
+  // The backend runs on a free server that sleeps when idle.
+  // Ping it as soon as the page opens, so it is usually awake by the time someone clicks Analyze.
+  useEffect(() => {
+    checkHealth().catch(() => {});
+  }, []);
 
     // ADD: returning to home (resetting)
   const handleGoHome = () => {
