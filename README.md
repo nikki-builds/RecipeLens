@@ -18,15 +18,15 @@ AI-powered recipe nutrition analyzer that transforms any recipe text into detail
 
 ## 📖 Overview
 
-RecipeLens uses OpenAI's GPT-4 to parse recipe ingredients and calculate comprehensive nutritional information. Simplay paste your recipe, and get instand analysis of calories, protein, carbs, and fat for each ingredient and the entire dish. 
+RecipeLens uses OpenAI's GPT-4o mini to parse recipe ingredients, then calculates nutrition from a USDA-based ingredient database. Simply paste your recipe and get instant analysis of calories, protein, carbs, and fat for each ingredient and the entire dish. 
 
 ## ✨ Features
 
 - 🤖 **AI-Powered Parsing**: Automatically extracts ingredients, quantities, and units from recipe text
 - 📊 **Comprehensive Nutrition Analysis**: Calculates calories, protein, carbs, and fat per ingredient and total 
-- 🍽️ **Serving Size Support**: Input number of servings for accurate per-serving nutrition
+- 🍽️ **Serving Size**: Record the number of servings with each recipe
 - 🔄 **Smart Unit Conversion**: Handles cups, tablespoons, teaspoons, grams, ounces, pounds, and more
-- 🗄️ **Ingredient Database** 70+ common foods with accurate USDA nutrition data
+- 🗄️ **Ingredient Database**: 70+ common foods with accurate USDA nutrition data
 - 💾 **Save & Manage**: Store your analyzed recipes for future reference
 - 📱 **Responsive Design**: Clean, modern UI built with React and Tailwind CSS
 
@@ -50,14 +50,14 @@ RecipeLens uses OpenAI's GPT-4 to parse recipe ingredients and calculate compreh
 
 - Node.js
 - MongoDB
-- OPenAI API key
+- OpenAI API key
 
 ### Installation
 
 1. **Clone the repository**
 ```bash
 git clone https://github.com/nikki-builds/RecipeLens.git
-cd recipelens
+cd RecipeLens
 ```
 
 2. **Install dependencies**
@@ -71,6 +71,7 @@ npm install
 Frontend:
 ```bash
 cd frontend
+npm install
 ```
 
 3. **Environment Variables**
@@ -82,7 +83,7 @@ OPENAI_API_KEY=your_openai_api_key
 PORT=3001
 ```
 
-4. **Seed the databse**
+4. **Seed the database**
 ```bash
 cd backend
 npm run seed
@@ -101,7 +102,7 @@ cd frontend
 npm start
 ```
 
-The app will open at `http://localhost:3001`
+The app will open at `http://localhost:3000` (the backend runs on port 3001)
 
 ## 💡 Usage
 
@@ -112,6 +113,8 @@ The app will open at `http://localhost:3001`
 5. **Save**: Click "Save" to store the recipe
 6. **Manage**: Access saved recipes via "My Recipes" (top right corner)
 7. **Delete**: Remove recipes by clicking "Delete"
+
+> Note: There are no user accounts yet, so saved recipes are shared across all visitors.
 
 ## 📸 Screenshots
 
@@ -138,7 +141,7 @@ The app will open at `http://localhost:3001`
 ## 🎯 How It Works
 
 1. **Recipe Input**: User pastes recipe text
-2. **AI parsing**: OpenAI extracts structured ingredient data (quantitiy, unit, ingredient name)
+2. **AI parsing**: OpenAI extracts structured ingredient data (quantity, unit, ingredient name)
 3. **Database Matching**: Backend searches MongoDB for matching foods
 4. **Nutrition Calculation**: Converts units to grams and scales nutrition data per ingredient
 5. **Display Results**: Frontend shows complete nutritional breakdown
@@ -151,20 +154,22 @@ The app will open at `http://localhost:3001`
 - **Pieces**: whole items (eggs, bananas, chicken breast)
 - **Seasonings**: pinch, dash, "to taste"
 
-### 🔮 Ingredient-Sepcific Cup Weights
+### 🔮 Ingredient-Specific Cup Weights
 RecipeLens uses accurate cup-to-gram conversions for common ingredients:
 - 1 cup oats = 80g
 - 1 cup milk = 244g
 - 1 cup broccoli = 71g
 - And more...
 
-## 🚀 Future Enchancements
+## 🚀 Future Enhancements
 
+- [ ] Per-user saving (browser storage first, user accounts later)
+- [ ] Per-serving nutrition
 - [ ] Meal planning features
 - [ ] Export recipes to PDF
 - [ ] Recipe scaling after analysis (adjust servings dynamically)
 - [ ] Dietary filters (vegan, gluten-free, etc)
-- [ ] Expand ingredient dabatase
+- [ ] Expand ingredient database
 - [ ] Recipe image upload with OCR (Optical Character Recognition)
 - [ ] Nutritional goals tracking
 
