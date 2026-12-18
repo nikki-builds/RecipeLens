@@ -18,7 +18,7 @@ AI-powered recipe nutrition analyzer that transforms any recipe text into detail
 
 ## 📖 Overview
 
-RecipeLens uses OpenAI's GPT-4o mini to parse recipe ingredients, then calculates nutrition from a USDA-based ingredient database. Simply paste your recipe and get instant analysis of calories, protein, carbs, and fat for each ingredient and the entire dish. 
+RecipeLens uses OpenAI's GPT-4o mini to parse recipe ingredients, then calculates nutrition from its own ingredient database, with values spot-checked against USDA FoodData Central. Simply paste your recipe and get instant analysis of calories, protein, carbs, and fat for each ingredient and the entire dish. 
 
 ## ✨ Features
 
@@ -26,7 +26,7 @@ RecipeLens uses OpenAI's GPT-4o mini to parse recipe ingredients, then calculate
 - 📊 **Comprehensive Nutrition Analysis**: Calculates calories, protein, carbs, and fat per ingredient and total 
 - 🍽️ **Serving Size**: Record the number of servings with each recipe
 - 🔄 **Smart Unit Conversion**: Handles cups, tablespoons, teaspoons, grams, ounces, pounds, and more
-- 🗄️ **Ingredient Database**: 70+ common foods with accurate USDA nutrition data
+- 🗄️ **Ingredient Database**: 84 common foods, with values spot-checked against USDA FoodData Central
 - 💾 **Save & Manage**: Store your analyzed recipes for future reference
 - 📱 **Responsive Design**: Clean, modern UI built with React and Tailwind CSS
 
