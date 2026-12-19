@@ -439,7 +439,7 @@ const foods = [
     ],
     "category": "dairy",
     "servingSize": 100,
-    "servingUnit": "ml",
+    "servingUnit": "g",
     "nutrition": {
       "calories": 61,
       "protein": 3.2,
@@ -527,17 +527,17 @@ const foods = [
     ],
     "category": "fat",
     "servingSize": 100,
-    "servingUnit": "ml",
+    "servingUnit": "g",
     "nutrition": {
-      "calories": 915,
+      "calories": 884,
       "protein": 0,
       "carbs": 0,
-      "fat": 107.7,
+      "fat": 100,
       "fiber": 0,
       "sugar": 0,
-      "sodium": 0,
+      "sodium": 2,
       "cholesterol": 0,
-      "saturatedFat": 15.4,
+      "saturatedFat": 13.8,
       "transFat": 0
     }
   },
@@ -1515,7 +1515,7 @@ const foods = [
   commonNames: ['sesame oil', 'toasted sesame oil'],
   category: 'other',
   servingSize: 100,
-  servingUnit: 'ml',
+  servingUnit: 'g',
   nutrition: {
     calories: 884,
     protein: 0,
@@ -1547,7 +1547,7 @@ const foods = [
   commonNames: ['vanilla extract', 'vanilla', 'pure vanilla extract'],
   category: 'seasoning',
   servingSize: 100,
-  servingUnit: 'ml',
+  servingUnit: 'g',
   nutrition: {
     calories: 288,
     protein: 0.1,
