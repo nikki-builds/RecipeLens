@@ -178,7 +178,8 @@ const FOOD_ITEM_WEIGHTS = {
 }; 
 
 /**
- * Seasonings that should use minimal amounts when "to taste" (unit: 'whole')
+ * Seasonings. When one comes back with no real amount ("whole", "piece" or no unit),
+ * normalizeSeasoningUnit turns it into 1 pinch.
  */
 const SEASONINGS = [
     // salt and pepper
@@ -250,12 +251,6 @@ async function findMatchingFood(ingredientName) {
 function convertToGrams(quantity, unit, ingredientName) {
   const unitLower = unit.toLowerCase();
   const ingredientLower = ingredientName.toLowerCase();
-
-  // ADD (becuase 'to taste' is not clear)
-  // 1. Handle "to taste" seasonings with minimal amounts
-  if (unitLower === 'whole' && SEASONINGS.includes(ingredientLower)) {
-    return 1; // 1g for 'to taste' seasonings
-  }
 
   // 2. whole/piece/slice
   if(unitLower === "whole" || unitLower === "piece" || unitLower === "slice") {
